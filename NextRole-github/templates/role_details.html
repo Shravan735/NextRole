@@ -1,0 +1,162 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ role.title }} - Job Role Details - NextRole{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+            <li class="breadcrumb-item"><a href="{{ url_for('professionals') }}">For Professionals</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ role.title }}</li>
+        </ol>
+    </nav>
+
+    <!-- Role Overview -->
+    <section class="py-4">
+        <div class="card bg-dark border-0 shadow mb-5">
+            <div class="card-body p-4">
+                <h1 class="fw-bold mb-4">{{ role.title }}</h1>
+                <p class="lead mb-4">{{ role.description }}</p>
+                <p class="text-muted small">This profile is a starting point. Responsibilities and progression vary by employer and location. Pay is not shown; check current local listings for salary information.</p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <h5><i class="fas fa-tasks me-2 text-primary"></i> Responsibilities</h5>
+                            <p>{{ role.responsibilities }}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <h5><i class="fas fa-industry me-2 text-primary"></i> Branches Represented</h5>
+                            <p class="text-muted small">These are branches linked to the skills listed here, not an eligibility requirement.</p>
+                            <ul class="list-unstyled">
+                                {% for branch_info in relevant_branches %}
+                                <li class="mb-1">
+                                    <i class="fas fa-check-circle me-2 text-success"></i>
+                                    {{ branch_info.branch.name }}
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Required Skills -->
+    <section class="py-4">
+        <h2 class="fw-bold mb-4">Commonly Relevant Skills</h2>
+        <p class="text-muted small">These are common starting points, not a complete checklist. The guide ratings are editorial estimates and may not reflect every employer's requirements.</p>
+        
+        <div class="row mb-4">
+            <div class="col-md-8">
+                <div class="card bg-dark border-0 shadow mb-4 mb-md-0">
+                    <div class="card-body p-4">
+                        {% if required_skills %}
+                        <div class="list-group">
+                            {% for skill, importance in required_skills %}
+                            <div class="list-group-item bg-dark border-0 d-flex align-items-center skill-item" data-importance="{{ importance }}">
+                                <div class="me-3">
+                                    <i class="fas fa-check-circle fs-4 text-success"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h5 class="mb-1 skill-name">{{ skill.name }}</h5>
+                                        <span class="badge bg-primary">Guide: {{ importance }}/10</span>
+                                    </div>
+                                    <p class="mb-1 text-muted small">{{ skill.description }}</p>
+                                    <div class="importance-meter mt-2" data-importance="{{ importance }}">
+                                        <div class="importance-fill" style="width: {{ importance * 10 }}%;"></div>
+                                    </div>
+                                </div>
+                                <div class="ms-3">
+                                    <a href="{{ url_for('skill_details', skill_id=skill.id) }}" class="btn btn-sm btn-outline-primary">Details</a>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <div class="alert alert-info">
+                            No specific skills found for this role.
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-dark border-0 shadow h-100">
+                    <div class="card-body p-4">
+                        <h5 class="card-title mb-4">Skills to Build</h5>
+                        <p>Compare these skills with current job descriptions and your existing experience. Practice relevant skills through projects, coursework, or work experience.</p>
+                        <p>Regular practice and continued learning can help you adapt as tools and responsibilities change.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Career Path -->
+    <section class="py-4">
+        <h2 class="fw-bold mb-4">Possible Career Progression</h2>
+        
+        <div class="card bg-dark border-0 shadow mb-5">
+            <div class="card-body p-4">
+                <div class="career-path p-3">
+                    {% if role.career_path %}
+                    {% for step in role.career_path.split('→') %}
+                    <div class="career-path-item">
+                        <h5>{{ step.strip() }}</h5>
+                    </div>
+                    {% endfor %}
+                    <p class="text-muted small mt-3">This is one possible sequence of role titles, not a fixed route or timeline.</p>
+                    {% else %}
+                    <p class="text-muted">A progression path has not been listed for this role.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Day in the Life -->
+    <section class="py-4">
+        <div class="card bg-dark border-0 shadow">
+            <div class="row g-0">
+                <div class="col-md-6">
+                    <img src="https://images.unsplash.com/photo-1513889961551-628c1e5e2ee9?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1000&q=80" 
+                         alt="Day in the Life" 
+                         class="img-fluid h-100" 
+                         style="object-fit: cover;">
+                </div>
+                <div class="col-md-6">
+                    <div class="card-body p-5">
+                        <h3 class="card-title fw-bold mb-2">Examples of Day-to-Day Work</h3>
+                        <p class="text-muted">Tasks and schedules differ by specialization, project, and employer.</p>
+                        <ul class="list-group list-group-flush bg-transparent">
+                            <li class="list-group-item bg-transparent">
+                                <i class="fas fa-coffee me-2 text-primary"></i>
+                                Team coordination and planning work
+                            </li>
+                            <li class="list-group-item bg-transparent">
+                                <i class="fas fa-laptop-code me-2 text-primary"></i>
+                                Focused technical work, analysis, or design
+                            </li>
+                            <li class="list-group-item bg-transparent">
+                                <i class="fas fa-users me-2 text-primary"></i>
+                                Collaboration with colleagues or stakeholders
+                            </li>
+                            <li class="list-group-item bg-transparent">
+                                <i class="fas fa-chart-line me-2 text-primary"></i>
+                                Reviewing progress, testing, or documenting work
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

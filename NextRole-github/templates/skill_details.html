@@ -1,0 +1,165 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ skill.name }} - Skill Details - NextRole{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+            <li class="breadcrumb-item"><a href="{{ url_for('freshers') }}">Early Career</a></li>
+            <li class="breadcrumb-item"><a href="{{ url_for('branch_skills', branch_id=skill.branch_id) }}">{{ skill.branch.name }}</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ skill.name }}</li>
+        </ol>
+    </nav>
+
+    <!-- Skill Overview -->
+    <section class="py-4">
+        <div class="card bg-dark border-0 shadow mb-5">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h1 class="fw-bold">{{ skill.name }}</h1>
+                    <span class="badge bg-primary fs-5">Guide rating: {{ skill.importance }}/10</span>
+                </div>
+                <p class="lead mb-4">{{ skill.description }}</p>
+                <p class="text-muted small">This rating is general guidance, not a measure of hiring likelihood. Requirements vary by role and employer.</p>
+                
+                <div class="importance-meter mb-4" data-importance="{{ skill.importance }}">
+                    <div class="importance-fill" style="width: {{ skill.importance * 10 }}%;"></div>
+                </div>
+                
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="mb-3">
+                            <h5><i class="fas fa-graduation-cap me-2 text-primary"></i> Branch</h5>
+                            <p>{{ skill.branch.name }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Resources -->
+    <section class="py-4">
+        <h2 class="fw-bold mb-4">Learning Resources</h2>
+        <div class="card bg-dark border-0 shadow mb-5">
+            <div class="card-body p-4">
+                <p class="mb-4">Use these resources to build and practice this skill:</p>
+                
+                <div class="list-group">
+                    {% for resource in (skill.learning_resources or '').split(',') if resource.strip() %}
+                    <div class="list-group-item bg-dark border-0 d-flex align-items-center">
+                        <div class="me-3">
+                            <i class="fas fa-book-open fs-4 text-primary"></i>
+                        </div>
+                        <div>
+                            <h5 class="mb-1">{{ resource.strip() }}</h5>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% if not skill.learning_resources %}
+                    <p class="text-muted">No learning resources are listed yet.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Job Roles -->
+    <section class="py-4">
+        <h2 class="fw-bold mb-4">Related Job Roles</h2>
+        <p class="text-muted small">These roles are linked to this skill in the guide; the list is not a measure of hiring demand.</p>
+        
+        {% if related_jobs %}
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            {% for job, importance in related_jobs %}
+            <div class="col">
+                <div class="card h-100 role-card">
+                    <div class="card-body">
+                        <span class="badge bg-primary importance-badge">
+                            Guide rating: {{ importance }}/10
+                        </span>
+                        <h5 class="card-title mb-3">{{ job.title }}</h5>
+                        <p class="card-text text-muted mb-3">{{ job.description }}</p>
+                        <div class="mt-3">
+                            <a href="{{ url_for('role_details', role_id=job.id) }}" class="btn btn-sm btn-outline-primary">View Role</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="alert alert-info">
+            No job roles found that require this skill.
+        </div>
+        {% endif %}
+    </section>
+
+    <!-- Career Advice -->
+    <section class="py-4">
+        <div class="card bg-dark border-0 shadow">
+            <div class="card-body p-4">
+                <h3 class="card-title fw-bold mb-4">Career Advice</h3>
+                <div class="row">
+                    <div class="col-md-8">
+                        <h5 class="mb-3">How to Develop This Skill</h5>
+                        <ul class="list-group list-group-flush bg-transparent mb-4">
+                            <li class="list-group-item bg-transparent">
+                                <i class="fas fa-check-circle me-2 text-success"></i>
+                                Start with the fundamentals and build a strong foundation
+                            </li>
+                            <li class="list-group-item bg-transparent">
+                                <i class="fas fa-check-circle me-2 text-success"></i>
+                                Practice consistently with real-world projects
+                            </li>
+                            <li class="list-group-item bg-transparent">
+                                <i class="fas fa-check-circle me-2 text-success"></i>
+                                Join communities and forums to learn from others
+                            </li>
+                            <li class="list-group-item bg-transparent">
+                                <i class="fas fa-check-circle me-2 text-success"></i>
+                                Keep up with the latest developments and trends
+                            </li>
+                            <li class="list-group-item bg-transparent">
+                                <i class="fas fa-check-circle me-2 text-success"></i>
+                                Seek mentorship from experienced professionals
+                            </li>
+                        </ul>
+                        
+                        <h5 class="mb-3">Showcasing This Skill</h5>
+                        <ul class="list-group list-group-flush bg-transparent">
+                            <li class="list-group-item bg-transparent">
+                                <i class="fas fa-arrow-circle-right me-2 text-primary"></i>
+                                Build a portfolio of projects that demonstrate your capability
+                            </li>
+                            <li class="list-group-item bg-transparent">
+                                <i class="fas fa-arrow-circle-right me-2 text-primary"></i>
+                                Obtain relevant certifications to validate your knowledge
+                            </li>
+                            <li class="list-group-item bg-transparent">
+                                <i class="fas fa-arrow-circle-right me-2 text-primary"></i>
+                                Contribute to open-source projects or community initiatives
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4 mt-4 mt-md-0">
+                        <div class="card bg-dark border-primary h-100">
+                            <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Practical Tip</h5>
+                            </div>
+                            <div class="card-body">
+                                <blockquote class="blockquote mb-0">
+                                    <p>Build a small project that uses {{ skill.name }}. Test your work, document your decisions, and note what you would improve next time.</p>
+                                </blockquote>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

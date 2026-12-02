@@ -1,0 +1,98 @@
+{% extends "layout.html" %}
+
+{% block title %}NextRole - Engineering Career Guidance Platform{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Hero Section -->
+    <section class="hero-section py-5">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">Discover Your Engineering Career Path</h1>
+                <p class="lead mb-4">
+                    Explore engineering fields, compare role requirements, and choose practical next steps for building your skills.
+                </p>
+                <div class="d-flex gap-3">
+                    <a href="{{ url_for('freshers') }}" class="btn btn-primary btn-lg">Early Career</a>
+                    <a href="{{ url_for('professionals') }}" class="btn btn-outline-secondary btn-lg">Professionals</a>
+                </div>
+            </div>
+            <div class="col-lg-6 mt-5 mt-lg-0 d-flex justify-content-center">
+                <img src="{{ url_for('static', filename='images/home-hero.jpg') }}"
+                     alt="Three friends celebrating together"
+                     class="img-fluid rounded shadow img-hero">
+            </div>
+        </div>
+    </section>
+
+    <!-- User Type Selection -->
+    <section class="py-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Choose a Starting Point</h2>
+            <p class="lead text-muted">Explore skills by engineering branch or compare requirements across roles.</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card shadow feature-box h-100">
+                    <div class="card-body text-center p-5">
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=987&q=80"
+                             alt="Engineering Students" 
+                             class="img-fluid rounded mb-4" 
+                             style="max-height: 200px;">
+                        <h3 class="card-title mb-3">Starting Your Career</h3>
+                        <p class="card-text mb-4">
+                            Review skills associated with your branch and find learning resources to help you build a foundation.
+                        </p>
+                        <a href="{{ url_for('freshers') }}" class="btn btn-primary">Explore Skills</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card shadow feature-box h-100">
+                    <div class="card-body text-center p-5">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=987&q=80" 
+                             alt="Engineering Professionals" 
+                             class="img-fluid rounded mb-4" 
+                             style="max-height: 200px;">
+                        <h3 class="card-title mb-3">Developing Your Career</h3>
+                        <p class="card-text mb-4">
+                            Compare engineering roles, typical responsibilities, and skills that may support a move into each role.
+                        </p>
+                        <a href="{{ url_for('professionals') }}" class="btn btn-primary">Explore Roles</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Career Fair Section -->
+    <section class="py-5">
+        <div class="card bg-dark border-0 shadow-sm">
+            <div class="row g-0">
+                <div class="col-md-6">
+                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1050&q=80"
+                         alt="Engineering Career Fair" 
+                         class="img-fluid h-100" 
+                         style="object-fit: cover;">
+                </div>
+                <div class="col-md-6">
+                    <div class="card-body p-5">
+                        <h2 class="card-title fw-bold mb-4">Plan Your Next Step</h2>
+                        <p class="card-text lead mb-4">
+                            Career paths differ across employers and industries. Use these profiles as a starting point, then compare them with current job descriptions and your own goals.
+                        </p>
+                        <p class="card-text mb-4">
+                            Focus on a role that interests you, identify the skills it commonly uses, and build evidence of those skills through projects, coursework, or work experience.
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

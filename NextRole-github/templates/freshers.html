@@ -1,0 +1,213 @@
+{% extends "layout.html" %}
+
+{% block title %}Engineering Skills - NextRole{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Hero Section -->
+    <section class="py-4">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="fw-bold mb-3">Explore Engineering Skills</h1>
+                <p class="lead mb-4">
+                    Choose a branch to explore relevant skills, learning resources, and possible career directions.
+                </p>
+                <div class="mb-4">
+                    <label for="branch-select" class="form-label">Engineering branch</label>
+                    <select id="branch-select" class="form-select">
+                        <option value="">Choose a branch</option>
+                        {% for branch_option in branches %}
+                        <option value="{{ branch_option.id }}" {% if branch and branch_option.id == branch.id %}selected{% endif %}>
+                            {{ branch_option.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1000&q=80" 
+                     alt="Engineering Students" 
+                     class="img-fluid rounded shadow">
+            </div>
+        </div>
+    </section>
+
+    {% if branch %}
+    <!-- Branch Details Section -->
+    <section class="py-4 branch-details" data-branch-id="{{ branch.id }}">
+        <div class="card bg-dark border-0 shadow mb-4">
+            <div class="card-body p-4">
+                <h2 class="card-title fw-bold">{{ branch.name }}</h2>
+                <p class="card-text lead">{{ branch.description }}</p>
+            </div>
+        </div>
+        
+        <p class="text-muted mb-3">Priority ratings are general guidance, not a ranking of current job demand. Requirements vary by role and employer.</p>
+
+        <!-- Skills Search and Filter -->
+        <div class="mb-4">
+            <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-search"></i></span>
+                <label for="skill-search" class="visually-hidden">Search skills</label>
+                <input type="search" id="skill-search" class="form-control" placeholder="Search skills..." oninput="filterSkills()">
+            </div>
+        </div>
+        
+        <!-- Skills List -->
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            {% for skill in skills %}
+            <div class="col skill-card-container">
+                <div class="card h-100 skill-card">
+                    <div class="card-body">
+                        <span class="badge bg-primary importance-badge">
+                            Guide rating: {{ skill.importance }}/10
+                        </span>
+                        <h5 class="card-title mb-3">{{ skill.name }}</h5>
+                        <p class="card-text text-muted mb-3">{{ skill.description }}</p>
+                        <div class="importance-meter" data-importance="{{ skill.importance }}">
+                            <div class="importance-fill" style="width: {{ skill.importance * 10 }}%;"></div>
+                        </div>
+                        <div class="mt-3">
+                            <a href="{{ url_for('skill_details', skill_id=skill.id) }}" class="btn btn-sm btn-outline-primary">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% if not skills %}
+        <p class="text-muted mt-4">There are no skills listed for this branch yet.</p>
+        {% endif %}
+        
+        <!-- Information about job opportunities -->
+        <div class="card bg-dark border-0 shadow mt-5">
+            <div class="card-body p-4">
+                <h3 class="card-title fw-bold mb-4">Job Opportunities for {{ branch.name }}</h3>
+                <p class="lead">
+                    These skills can support preparation for related roles. Review job descriptions from employers in your area to see the requirements for specific openings.
+                </p>
+            </div>
+        </div>
+    </section>
+    {% else %}
+    <!-- Branch Selection Guide -->
+    <section class="py-4">
+        <div class="row">
+            <div class="col-lg-8 offset-lg-2">
+                <div class="card bg-dark border-0 shadow">
+                    <div class="card-body p-4 text-center">
+                        <i class="fas fa-arrow-up fa-3x text-muted mb-3"></i>
+                        <h3 class="card-title">Choose Your Engineering Branch</h3>
+                        <p class="card-text">
+                            Select your branch from the dropdown above to explore skills tailored to your engineering discipline.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Engineering Fields Overview -->
+                <div class="mt-5">
+                    <h3 class="fw-bold mb-4">Engineering Fields Overview</h3>
+                    
+                    <div class="accordion" id="engineeringAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#computerScience">
+                                    Computer Science Engineering
+                                </button>
+                            </h2>
+                            <div id="computerScience" class="accordion-collapse collapse show" data-bs-parent="#engineeringAccordion">
+                                <div class="accordion-body">
+                                    <p>
+                                        Computer Science Engineering focuses on programming, software development, and computing systems. 
+                                        Key areas include algorithms, data structures, operating systems, and artificial intelligence.
+                                    </p>
+                                    <p>
+                                        Career paths include software developer, data scientist, systems engineer, and AI/ML engineer.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#electronics">
+                                    Electronics and Communication Engineering
+                                </button>
+                            </h2>
+                            <div id="electronics" class="accordion-collapse collapse" data-bs-parent="#engineeringAccordion">
+                                <div class="accordion-body">
+                                    <p>
+                                        Electronics and Communication Engineering focuses on electronic circuits, communication systems, and signal processing.
+                                        Key areas include integrated circuits, telecommunications, and RF engineering.
+                                    </p>
+                                    <p>
+                                        Career paths include electronics engineer, communications engineer, network designer, and embedded systems engineer.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#electrical">
+                                    Electrical Engineering
+                                </button>
+                            </h2>
+                            <div id="electrical" class="accordion-collapse collapse" data-bs-parent="#engineeringAccordion">
+                                <div class="accordion-body">
+                                    <p>
+                                        Electrical Engineering focuses on electrical systems, power generation, transmission, and electrical machines.
+                                        Key areas include power systems, control systems, and electrical machines.
+                                    </p>
+                                    <p>
+                                        Career paths include electrical engineer, power systems engineer, control systems engineer, and energy engineer.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#mechanical">
+                                    Mechanical Engineering
+                                </button>
+                            </h2>
+                            <div id="mechanical" class="accordion-collapse collapse" data-bs-parent="#engineeringAccordion">
+                                <div class="accordion-body">
+                                    <p>
+                                        Mechanical Engineering focuses on design, manufacturing, and maintenance of mechanical systems.
+                                        Key areas include thermodynamics, fluid mechanics, and mechanical design.
+                                    </p>
+                                    <p>
+                                        Career paths include mechanical engineer, manufacturing engineer, design engineer, and robotics engineer.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#civil">
+                                    Civil Engineering
+                                </button>
+                            </h2>
+                            <div id="civil" class="accordion-collapse collapse" data-bs-parent="#engineeringAccordion">
+                                <div class="accordion-body">
+                                    <p>
+                                        Civil Engineering focuses on design, construction, and maintenance of infrastructure.
+                                        Key areas include structural engineering, geotechnical engineering, and transportation.
+                                    </p>
+                                    <p>
+                                        Career paths include civil engineer, structural engineer, construction manager, and transportation engineer.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    {% endif %}
+</div>
+{% endblock %}
